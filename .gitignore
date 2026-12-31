@@ -1,1 +1,5 @@
 .env
+
+# Gerados: instale ou compile para recriar
+__pycache__/
+*.pyc
