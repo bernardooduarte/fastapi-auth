@@ -1,7 +1,8 @@
 from passlib.context import CryptContext
 from fastapi import HTTPException, status
 from datetime import datetime, timedelta, timezone
-from jose import jwt, JWTError, ExpiredSignatureError
+import jwt
+from jwt import ExpiredSignatureError, InvalidTokenError
 from app.config import SECRET_KEY, ALGORITHM, ACCESS_TOKEN_EXPIRE_MINUTES
 from app.repositories.user_repository import UserRepository
 from app.models.user import UserDB
@@ -35,7 +36,7 @@ class AuthService:
             return payload
         except ExpiredSignatureError:
             raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Token expirado")
-        except JWTError:
+        except InvalidTokenError:
             raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Token inválido")
 
     def register(self, data: UserCreate) -> UserDB:
