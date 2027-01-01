@@ -1,7 +1,9 @@
 fastapi
 uvicorn
-sqlmodel
+sqlmodel>=0.0.69
 psycopg2-binary
 passlib[bcrypt]
-python-jose[cryptography]
+PyJWT>=2.15.1
 python-dotenv
+pydantic[email]
+python-multipart

@@ -13,7 +13,7 @@ Este projeto implementa uma API simples de cadastro e login de usuários com JWT
 - SQLModel
 - PostgreSQL
 - Passlib com bcrypt
-- python-jose
+- PyJWT
 - python-dotenv
 
 ## Funcionalidades
